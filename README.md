@@ -36,10 +36,10 @@ Recomendamos o **Google Antigravity**, que tem limites de uso generosos para que
 
 Baixe este repositório do jeito mais simples para você:
 
-- **Com Git:** no terminal, rode `git clone https://github.com/digitalinnovationone/dio-agent.git`
+- **Com Git:** no terminal, rode `git clone https://github.com/hyaname/dio-agent-now.git`
 - **Sem Git:** no topo desta página, clique no botão verde **Code**, depois em **Download ZIP**, e extraia a pasta.
 
-Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
+Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent-now`; pelo .zip, `dio-agent-now-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
 
 ### 3️⃣ Converse
 
@@ -57,6 +57,10 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Identifica falhas de segurança, explica riscos e ensina boas práticas de correção e prevenção | "Pode revisar este código para ver se tem vulnerabilidades?" |
+| [Testes de segurança](skills/security-testing/SKILL.md) | Ajuda a planejar e criar testes defensivos para validar login, permissões e entradas | "Como testo se minha API bloqueia acesso de outro usuário?" |
+| [Trilha em cibersegurança](skills/cybersecurity-path/SKILL.md) | Ajuda a escolher uma especialidade em cibersegurança e montar um roadmap progressivo | "Quero começar em cibersegurança, por onde começo na DIO?" |
+| [Revisão DevSecOps](skills/devsecops-review/SKILL.md) | Revisa alterações (`git diff` ou PR) antes do merge e da produção com parecer de risco | "Revisa meu `git diff` antes de eu subir para a `main`." |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
@@ -103,6 +107,43 @@ Quero escolher meu próximo passo na Carreira AI Builder.
 - Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
 ```
 
+**🛡️ Análise de vulnerabilidades**
+
+```
+Quero revisar este código ou configuração em busca de vulnerabilidades.
+- Contexto: [ex: projeto pessoal, exercício de estudo, Desafio da DIO]
+- Linguagem ou tecnologia: [ex: Python com SQLite, Node.js, HTML/JS, Dockerfile]
+- Minha dúvida ou foco: [ex: verificar falhas de segurança no login e aprender como corrigir]
+- Código ou configuração:
+[cole aqui apenas o trecho relevante, sem senhas ou chaves reais]
+```
+
+**🧪 Testes de segurança**
+
+```
+Quero criar testes de segurança defensivos para o meu projeto.
+- O que estou testando: [ex: rota de login, controle de acesso da API, formulário]
+- Stack e ferramenta de teste: [ex: Python + pytest, Node.js + Jest]
+- Ambiente: local / projeto próprio
+```
+
+**🔐 Trilha em cibersegurança**
+
+```
+Quero montar uma trilha de estudos em cibersegurança na DIO.
+- Minha base atual em tecnologia: [nunca estudei TI, conheço o básico, já programo/trabalho com infra]
+- Área que mais me interessa: [Fundamentos, AppSec, Blue Team/SOC, Cloud/DevSecOps, ainda não sei]
+- Tempo disponível: [ex: 5 horas por semana]
+```
+
+**⚙️ Revisão DevSecOps**
+
+```
+Quero fazer uma revisão DevSecOps antes de subir minhas alterações.
+- Onde estão as mudanças: [ex: git diff local, arquivos alterados, Pull Request]
+- Objetivo da alteração: [ex: nova rota de cadastro, ajuste de Dockerfile]
+```
+
 ---
 
 ## 🔄 Mantenha o DIO Agent atualizado
@@ -114,13 +155,16 @@ O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, 
 ## 🗂️ Estrutura do repositório
 
 ```
-dio-agent/
+dio-agent-now/
 ├── README.md                Este guia
 ├── AGENTS.md                Definição do agente (lida pelo harness)
 ├── CLAUDE.md                Atalho para o Claude Code
+├── .github/
+│   └── workflows/           Pipeline de checagem DevSecOps (CI)
 ├── agent/
+│   ├── app.py               Exemplo de referência de cadastro e login seguro
 │   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   └── knowledge/           Base de conhecimento do agente (DIO e segurança)
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
 └── docs/
     ├── glossary.md          Glossário de termos
