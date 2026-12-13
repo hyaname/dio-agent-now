@@ -1,3 +1,55 @@
+# 🛡️ Dio Agent Now
+
+> Fiz esse projeto com muito carinho para o bootcamp da DIO da AWS - Cibersegurança, espero que gostem.
+
+## Especialização dada ao agente e por quê
+
+O agente manteve a base de mentor de tecnologia da DIO, mas foi especializado em **Segurança da Informação defensiva e DevSecOps aplicada ao desenvolvimento e aprendizado**. Na prática, ele passou a cobrir todo o ciclo: aprender fundamentos e escolher trilha em cibersegurança, analisar vulnerabilidades em código e infraestrutura, validar controles com testes de segurança e revisar alterações antes da produção.
+
+**Por quê:**
+- Para ensinar o estudante a pensar em segurança desde o desenho da aplicação (*Security by Design*), e não só depois de um incidente.
+- Para garantir análises consistentes e comparáveis usando a tríade **CID (Confidencialidade, Integridade e Disponibilidade)** e a matriz **Impacto × Probabilidade = Severidade**.
+- Para manter uma postura estritamente defensiva e educacional (sem gerar *exploits* ou instruções de ataque, mas corrigindo falhas reais e alertando imediatamente sobre credenciais expostas).
+
+---
+
+## Arquivos criados ou alterados
+
+- **Base de conhecimento:**
+  - [security-basic.md](agent/knowledge/security-basic.md) *(preenchido — estava vazio)*: conceitos fundamentais de segurança, tríade CID, princípios básicos, boas práticas defensivas, matriz de risco (Impacto, Probabilidade e Severidade), comportamento por tipo de tarefa e fluxo de decisão.
+- **Skills:**
+  - [skills/vulnerability-analysis/SKILL.md](skills/vulnerability-analysis/SKILL.md) *(alterado e renomeado de `SKILL.MD`)*: integrado ao `security-basic.md`, ampliado para configurações e infraestrutura, com **template fixo comparável** (Impacto/CID, Probabilidade, Severidade) e regra para segredos expostos.
+  - [skills/vulnerability-analysis/README.md](skills/vulnerability-analysis/README.md) *(alterado e renomeado de `README.MD`)*: alinhado ao fluxo com tríade CID e referências aos arquivos da skill.
+  - [skills/vulnerability-analysis/examples/scenarios.md](skills/vulnerability-analysis/examples/scenarios.md) *(criado)*: cenários de teste de configuração insegura de API, `Dockerfile`, infraestrutura em nuvem/rede e controle positivo.
+  - [skills/security-testing/SKILL.md](skills/security-testing/SKILL.md) e [README.md](skills/security-testing/README.md) *(criados)*: planejamento e implementação de testes de segurança defensivos locais (autenticação, autorização, validação de entrada e erros).
+  - [skills/cybersecurity-path/SKILL.md](skills/cybersecurity-path/SKILL.md) e [README.md](skills/cybersecurity-path/README.md) *(criados)*: diagnóstico de perfil e trilha progressiva em cibersegurança (Fundamentos, AppSec, Blue Team ou Cloud/DevSecOps) conectada à DIO e ao `study-plan`.
+  - [skills/devsecops-review/SKILL.md](skills/devsecops-review/SKILL.md) e [README.md](skills/devsecops-review/README.md) *(criados)*: revisão de `git diff` / Pull Requests antes do merge e da produção, com parecer padronizado (*Aprovado*, *Aprovado com ressalvas* ou *Bloqueado*).
+- **Persona:**
+  - [persona.md](agent/persona.md) *(não alterado)*: mantida a personalidade original de mentor paciente, claro, encorajador e direto em português do Brasil.
+- **`AGENTS.md`:**
+  - [AGENTS.md](AGENTS.md) *(alterado)*: registrado `agent/knowledge/security-basic.md` em **Base de conhecimento**, registradas as 4 skills de segurança na tabela **Skills** e adicionada a regra **Segurança defensiva** em **Limites e cuidados**.
+- **Arquivos de apoio e CI também atualizados/criados:**
+  - [README.md](README.md) *(alterado)*: adicionadas as 4 skills, modelos de prompt prontos e atualização da árvore de estrutura do projeto.
+  - [security-check.yml](.github/workflows/security-check.yml) *(criado)*: pipeline GitHub Actions em `pull_request` e `push` na `main` (checagem de arquivos sensíveis no Git, validação de `SKILL.md` e SAST Python com Bandit em `agent/`).
+  - [app.py](agent/app.py) *(atualizado)*: completado como exemplo de referência seguro com `autenticar_usuario`, `PBKDF2_ITERATIONS = 600_000`, `hmac.compare_digest` e fechamento garantido da conexão.
+  - [.gitignore](.gitignore) *(alterado)*: adicionadas regras para ignorar `*.db`, `*.sqlite*`, `.env`, `.env.*` (mantendo `!.env.example`), `__pycache__/` e `*.pyc`.
+
+---
+
+## Como rodar o agente no harness e a melhoria escolhida
+
+**Como rodar no harness:**
+1. Instale um harness compatível com o padrão `AGENTS.md` (como **Google Antigravity**, recomendado na seção [Comece em 3 passos](#-comece-em-3-passos), ou Claude Code, Codex, OpenCode ou Hermes).
+2. Abra diretamente a pasta [dio-agent-now](https://github.com/hyaname/dio-agent-now) no harness (a pasta onde está o `AGENTS.md` — no Claude Code ele é carregado via [CLAUDE.md](CLAUDE.md)). Não abra apenas a pasta pai, para garantir que o harness leia `AGENTS.md` automaticamente ao iniciar.
+3. Converse normalmente ou use um dos modelos de prompt da seção [Modelos de prompt](#-modelos-de-prompt) (por exemplo, pedindo análise de um `Dockerfile`, criação de testes de segurança, montagem de trilha em cibersegurança ou revisão DevSecOps do `git diff`).
+
+**Melhoria escolhida:**
+- Em vez de deixar apenas uma skill isolada de revisão de código, escolhemos **padronizar e conectar toda a jornada de segurança e DevSecOps**:
+  - **Comparabilidade:** travar um formato único de análise com **Impacto (CID) × Probabilidade = Severidade** e validá-lo com cenários de configuração e infraestrutura ([scenarios.md](skills/vulnerability-analysis/examples/scenarios.md)).
+  - **Ciclo completo no fluxo de desenvolvimento:** unir trilha de estudos (`cybersecurity-path`), análise de riscos (`vulnerability-analysis`), validação por testes (`security-testing`) e portão pré-produção (`devsecops-review` + workflow em `.github/workflows/security-check.yml`).
+
+---
+
 # 🤖 DIO Agent
 
 > Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
